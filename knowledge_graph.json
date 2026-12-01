@@ -1,0 +1,1446 @@
+{
+  "metadata": {
+    "title": "Knowledge Graph: AP test + color analysis from photos + ML",
+    "source": "papers.md and references.bib in the Drive papers folder",
+    "created": "2026-11-25",
+    "language": "th",
+    "node_count": 60,
+    "edge_count": 115,
+    "note": "Edges are content-level relations interpreted by the compiler, not citation links between papers. read_level: full_text = full PDF read; abstract_or_excerpt = abstract or partial text only; title_only = title and bibliographic data only."
+  },
+  "themes": {
+    "ap": "AP/น้ำอสุจิ (นิติเวช)",
+    "sp": "ตัวอสุจิ/ตรวจจับอัตโนมัติ",
+    "ph": "สมาร์ทโฟนวัด ACP",
+    "ml": "ML และสมาร์ทโฟน",
+    "cal": "ปรับเทียบสี/อุปกรณ์",
+    "me": "ระเบียบวิธี",
+    "con": "แนวคิด",
+    "obj": "วัตถุประสงค์"
+  },
+  "relation_types": {
+    "discusses": "concept or objective relates to a paper or another concept",
+    "contrasts_with": "two sources report different findings or conclusions"
+  },
+  "nodes": [
+    {
+      "id": "O1",
+      "label": "วัตถุประสงค์ 1",
+      "type": "objective",
+      "theme": "obj",
+      "theme_label": "วัตถุประสงค์",
+      "summary": "วิเคราะห์สี (RGB และค่าอื่น) จากภาพ AP test ที่ถ่ายด้วยกล้องดิจิทัล iPhone และ Samsung",
+      "degree": 6
+    },
+    {
+      "id": "O2",
+      "label": "วัตถุประสงค์ 2",
+      "type": "objective",
+      "theme": "obj",
+      "theme_label": "วัตถุประสงค์",
+      "summary": "ประเมินโมเดล ML ในการแปลผลบวก/ลบของ AP test",
+      "degree": 5
+    },
+    {
+      "id": "cAP",
+      "label": "AP test (เบื้องต้น)",
+      "type": "concept",
+      "theme": "con",
+      "theme_label": "แนวคิด",
+      "summary": "ตรวจคัดกรองน้ำอสุจิด้วยเอนไซม์ AP ให้สีม่วง ไม่ใช่การยืนยัน",
+      "degree": 10
+    },
+    {
+      "id": "cDav",
+      "label": "วิธี Davies",
+      "type": "concept",
+      "theme": "con",
+      "theme_label": "แนวคิด",
+      "summary": "อ่านเวลาเกิดสีม่วง: <30 วินาที บ่งชี้ดีมาก, <65 วินาที ต้องยืนยัน (ไทยใช้กรอบ 2 นาที)",
+      "degree": 9
+    },
+    {
+      "id": "cSp",
+      "label": "หาตัวอสุจิ (H&E)",
+      "type": "concept",
+      "theme": "con",
+      "theme_label": "แนวคิด",
+      "summary": "การตรวจยืนยันด้วยกล้อง ให้คะแนน 0 ถึง ++++",
+      "degree": 9
+    },
+    {
+      "id": "cFP",
+      "label": "ผลบวก/ลบลวง",
+      "type": "concept",
+      "theme": "con",
+      "theme_label": "แนวคิด",
+      "summary": "ชา เห็ด สารซักฟอก AP ช่องคลอด การซักล้าง ตัวอย่างล่าช้า",
+      "degree": 12
+    },
+    {
+      "id": "cSub",
+      "label": "ความเป็นอัตนัย",
+      "type": "concept",
+      "theme": "con",
+      "theme_label": "แนวคิด",
+      "summary": "การอ่านสีและนับอสุจิด้วยตาแตกต่างระหว่างผู้ตรวจ",
+      "degree": 6
+    },
+    {
+      "id": "cSm",
+      "label": "สมาร์ทโฟนวัดสี",
+      "type": "concept",
+      "theme": "con",
+      "theme_label": "แนวคิด",
+      "summary": "แปลงสีในภาพเป็นค่าเชิงตัวเลขเพื่อวัด/จำแนก",
+      "degree": 12
+    },
+    {
+      "id": "cCol",
+      "label": "ปริภูมิสี",
+      "type": "concept",
+      "theme": "con",
+      "theme_label": "แนวคิด",
+      "summary": "RGB, HSV, CIELAB, ΔE; ผลการเลือกปริภูมิสียังไม่เป็นเอกฉันท์",
+      "degree": 8
+    },
+    {
+      "id": "cCal",
+      "label": "Color calibration",
+      "type": "concept",
+      "theme": "con",
+      "theme_label": "แนวคิด",
+      "summary": "แผ่นสีอ้างอิง + เมทริกซ์แก้สี ลดความคลาดเคลื่อนได้ในระดับหนึ่ง",
+      "degree": 8
+    },
+    {
+      "id": "cNor",
+      "label": "Normalization",
+      "type": "concept",
+      "theme": "con",
+      "theme_label": "แนวคิด",
+      "summary": "แก้พื้นหลัง ค่าสัมพัทธ์ histogram matching และปรับสเกลก่อนเข้าโมเดล",
+      "degree": 6
+    },
+    {
+      "id": "cML",
+      "label": "ML จำแนกสี",
+      "type": "concept",
+      "theme": "con",
+      "theme_label": "แนวคิด",
+      "summary": "SVM, RF, ANN, CNN, KNN บนฟีเจอร์สีหรือภาพ",
+      "degree": 9
+    },
+    {
+      "id": "cDev",
+      "label": "ความต่างระหว่างอุปกรณ์",
+      "type": "concept",
+      "theme": "con",
+      "theme_label": "แนวคิด",
+      "summary": "แสง มุม และรุ่นกล้องทำให้ค่าสีต่างกัน",
+      "degree": 7
+    },
+    {
+      "id": "cTim",
+      "label": "เวลา/จลนพลศาสตร์",
+      "type": "concept",
+      "theme": "con",
+      "theme_label": "แนวคิด",
+      "summary": "เวลาเกิดสีเป็นข้อมูลสำคัญของ AP test",
+      "degree": 9
+    },
+    {
+      "id": "cDet",
+      "label": "ตรวจจับอสุจิอัตโนมัติ",
+      "type": "concept",
+      "theme": "con",
+      "theme_label": "แนวคิด",
+      "summary": "สแกนสไลด์ด้วย CV/deep learning ยังต้องมีผู้ตรวจยืนยัน",
+      "degree": 6
+    },
+    {
+      "id": "cXai",
+      "label": "Explainability",
+      "type": "concept",
+      "theme": "con",
+      "theme_label": "แนวคิด",
+      "summary": "Grad-CAM และการอธิบายผลให้ผู้ตรวจตรวจสอบได้",
+      "degree": 3
+    },
+    {
+      "id": "cEv",
+      "label": "ตัวชี้วัดและการรายงาน",
+      "type": "concept",
+      "theme": "con",
+      "theme_label": "แนวคิด",
+      "summary": "sensitivity/specificity แยกกัน, CI, STARD",
+      "degree": 4
+    },
+    {
+      "id": "Dav",
+      "label": "Davies & Wilson 1974",
+      "type": "paper",
+      "theme": "ap",
+      "theme_label": "AP/น้ำอสุจิ (นิติเวช)",
+      "summary": "ต้นฉบับวิธี Davies; อสุจิอยู่นานกว่า AP; ตัวรบกวน (FT)",
+      "degree": 6,
+      "bib_keys": [
+        "davies1974persistence"
+      ],
+      "read_level": "full_text"
+    },
+    {
+      "id": "Moo",
+      "label": "มูลลออ 1987 (จุฬาฯ)",
+      "type": "paper",
+      "theme": "ap",
+      "theme_label": "AP/น้ำอสุจิ (นิติเวช)",
+      "summary": "วิธี Davies ที่ รพ.จุฬาฯ 146 ราย บวก 33 (FT)",
+      "degree": 3,
+      "bib_keys": [
+        "moollaor1987acid"
+      ],
+      "read_level": "full_text"
+    },
+    {
+      "id": "Lew13",
+      "label": "Lewis 2013",
+      "type": "paper",
+      "theme": "ap",
+      "theme_label": "AP/น้ำอสุจิ (นิติเวช)",
+      "summary": "direct vs indirect AP; ไม่แนะนำ direct กับสำลีอวัยวะเพศ (FT)",
+      "degree": 2,
+      "bib_keys": [
+        "lewis2013direct"
+      ],
+      "read_level": "full_text"
+    },
+    {
+      "id": "Ran",
+      "label": "Rana 2019",
+      "type": "paper",
+      "theme": "ap",
+      "theme_label": "AP/น้ำอสุจิ (นิติเวช)",
+      "summary": "AP ในน้ำอสุจิผสมสารคัดหลั่ง ตามความเจือจาง (FT)",
+      "degree": 3,
+      "bib_keys": [
+        "rana2019acid"
+      ],
+      "read_level": "full_text"
+    },
+    {
+      "id": "Ven",
+      "label": "Vennemann 2014",
+      "type": "paper",
+      "theme": "ap",
+      "theme_label": "AP/น้ำอสุจิ (นิติเวช)",
+      "summary": "ชา Camellia บวกลวง สารซักฟอกยับยั้ง",
+      "degree": 1,
+      "bib_keys": [
+        "vennemann2014presumptive"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Cur",
+      "label": "Curry 2016",
+      "type": "paper",
+      "theme": "ap",
+      "theme_label": "AP/น้ำอสุจิ (นิติเวช)",
+      "summary": "Brentamine FB สีม่วง เกณฑ์เวลา 65 วินาทีมีหลักฐานน้อย",
+      "degree": 3,
+      "bib_keys": [
+        "curry2016evaluation"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Con",
+      "label": "Conrad 2018",
+      "type": "paper",
+      "theme": "ap",
+      "theme_label": "AP/น้ำอสุจิ (นิติเวช)",
+      "summary": "น้ำอสุจิสัตว์มี AP แยกจากมนุษย์ไม่ได้",
+      "degree": 2,
+      "bib_keys": [
+        "conrad2018specificity"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Sen",
+      "label": "Sensabaugh",
+      "type": "paper",
+      "theme": "ap",
+      "theme_label": "AP/น้ำอสุจิ (นิติเวช)",
+      "summary": "AP น้ำอสุจิกับช่องคลอดแยกยาก เสี่ยงลบลวง",
+      "degree": 2,
+      "bib_keys": [
+        "sensabaugh_nij"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Pot",
+      "label": "Potter 2009",
+      "type": "paper",
+      "theme": "ap",
+      "theme_label": "AP/น้ำอสุจิ (นิติเวช)",
+      "summary": "ความคลาดเคลื่อนขึ้นกับชนิดสำลี (บทคัดย่อประชุม)",
+      "degree": 2,
+      "bib_keys": [
+        "potter2009presumptive"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Kin",
+      "label": "Kind 1957",
+      "type": "paper",
+      "theme": "ap",
+      "theme_label": "AP/น้ำอสุจิ (นิติเวช)",
+      "summary": "AP imprint บนกระดาษเปียก",
+      "degree": 1,
+      "bib_keys": [
+        "kind1957acid"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Vir",
+      "label": "Virkler & Lednev 2009",
+      "type": "paper",
+      "theme": "ap",
+      "theme_label": "AP/น้ำอสุจิ (นิติเวช)",
+      "summary": "รีวิวตรวจของเหลวร่างกาย (FT); Christmas tree ดีกว่า H&E",
+      "degree": 3,
+      "bib_keys": [
+        "virkler2009analysis"
+      ],
+      "read_level": "full_text"
+    },
+    {
+      "id": "Ber",
+      "label": "Bernabe",
+      "type": "paper",
+      "theme": "ap",
+      "theme_label": "AP/น้ำอสุจิ (นิติเวช)",
+      "summary": "AP เทียบกล้อง n เล็ก สีก้ำกึ่ง 11 ตัวอย่าง (FT)",
+      "degree": 2,
+      "bib_keys": [
+        "bernabe2021performance"
+      ],
+      "read_level": "full_text"
+    },
+    {
+      "id": "Sid",
+      "label": "Sidorov 2013",
+      "type": "paper",
+      "theme": "ap",
+      "theme_label": "AP/น้ำอสุจิ (นิติเวช)",
+      "summary": "AP วัดสียังใช้จริงในงานนิติเวช",
+      "degree": 1,
+      "bib_keys": [
+        "sidorov2013colorimetric"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "L12",
+      "label": "Lewis 2012/Redhead 2013",
+      "type": "paper",
+      "theme": "ap",
+      "theme_label": "AP/น้ำอสุจิ (นิติเวช)",
+      "summary": "เกณฑ์ 2 นาทีอาจไม่พอ (ระดับชื่อเรื่อง)",
+      "degree": 3,
+      "bib_keys": [
+        "lewis2012fallacy",
+        "redhead2013acid"
+      ],
+      "read_level": "title_only"
+    },
+    {
+      "id": "NIJ",
+      "label": "NIJ / Wyndham",
+      "type": "paper",
+      "theme": "ap",
+      "theme_label": "AP/น้ำอสุจิ (นิติเวช)",
+      "summary": "คู่มือคัดกรองและยืนยันน้ำอสุจิ; p30 เมื่อไม่พบอสุจิ",
+      "degree": 3,
+      "bib_keys": [
+        "nij_semen_screening",
+        "wyndham_semen"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Qld",
+      "label": "Qld SOP 2015",
+      "type": "paper",
+      "theme": "sp",
+      "theme_label": "ตัวอสุจิ/ตรวจจับอัตโนมัติ",
+      "summary": "ให้คะแนนอสุจิ H&E สไลด์ควบคุม ยีสต์สับสน (FT)",
+      "degree": 1,
+      "bib_keys": [
+        "qld2015spermatozoa"
+      ],
+      "read_level": "full_text"
+    },
+    {
+      "id": "Tob",
+      "label": "Tobe 2015",
+      "type": "paper",
+      "theme": "sp",
+      "theme_label": "ตัวอสุจิ/ตรวจจับอัตโนมัติ",
+      "summary": "ผู้ตรวจ 37 คน RSD 6–105% ให้คะแนนต่างกันมาก",
+      "degree": 3,
+      "bib_keys": [
+        "tobe2015subjectivity"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "All",
+      "label": "Allery 2001",
+      "type": "paper",
+      "theme": "sp",
+      "theme_label": "ตัวอสุจิ/ตรวจจับอัตโนมัติ",
+      "summary": "Christmas tree vs H&E ใกล้เคียงกัน",
+      "degree": 2,
+      "bib_keys": [
+        "allery2001cytological"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Wes",
+      "label": "Westring 2014",
+      "type": "paper",
+      "theme": "sp",
+      "theme_label": "ตัวอสุจิ/ตรวจจับอัตโนมัติ",
+      "summary": "สีย้อมเดิมไวและจำเพาะจำกัด",
+      "degree": 1,
+      "bib_keys": [
+        "westring2014sperm"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Alg",
+      "label": "Alger 2011",
+      "type": "paper",
+      "theme": "sp",
+      "theme_label": "ตัวอสุจิ/ตรวจจับอัตโนมัติ",
+      "summary": "สแกนอัตโนมัติ 2 ชม.→20 นาที บวกลวงมาก",
+      "degree": 1,
+      "bib_keys": [
+        "alger2011automated"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Fic",
+      "label": "Fick 2023",
+      "type": "paper",
+      "theme": "sp",
+      "theme_label": "ตัวอสุจิ/ตรวจจับอัตโนมัติ",
+      "summary": "deep learning บน WSI F1 0.87",
+      "degree": 1,
+      "bib_keys": [
+        "fick2023spermatozoid"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Met",
+      "label": "MetaSystems 2021",
+      "type": "paper",
+      "theme": "sp",
+      "theme_label": "ตัวอสุจิ/ตรวจจับอัตโนมัติ",
+      "summary": "DNN หาอสุจิเชิงพาณิชย์ (RUO)",
+      "degree": 1,
+      "bib_keys": [
+        "metasystems2021spermfinder"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Des",
+      "label": "Deshmukh 2020",
+      "type": "paper",
+      "theme": "sp",
+      "theme_label": "ตัวอสุจิ/ตรวจจับอัตโนมัติ",
+      "summary": "ชิป + กล้องมือถือ แยกอสุจิ >95%",
+      "degree": 2,
+      "bib_keys": [
+        "deshmukh2020confirmatory"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Li",
+      "label": "Li 2021",
+      "type": "paper",
+      "theme": "ph",
+      "theme_label": "สมาร์ทโฟนวัด ACP",
+      "summary": "ACP→Au@Ag RGB เชิงเส้น LOD 0.1 U/L",
+      "degree": 1,
+      "bib_keys": [
+        "li2021smartphone"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Liu",
+      "label": "Liu 2020",
+      "type": "paper",
+      "theme": "ph",
+      "theme_label": "สมาร์ทโฟนวัด ACP",
+      "summary": "AuNR etching 0–15 U/L ตรง UV-Vis",
+      "degree": 1,
+      "bib_keys": [
+        "liu2020smartphone"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Pra",
+      "label": "Prasad 2024",
+      "type": "paper",
+      "theme": "ph",
+      "theme_label": "สมาร์ทโฟนวัด ACP",
+      "summary": "Pt nanozyme ขั้นตอนเดียว",
+      "degree": 1,
+      "bib_keys": [
+        "prasad2024platinum"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Oli",
+      "label": "Oliveira & Santos 2026",
+      "type": "paper",
+      "theme": "ph",
+      "theme_label": "สมาร์ทโฟนวัด ACP",
+      "summary": "ชุดตรวจ AP+กรดแอสคอร์บิกสำหรับนิติเวช",
+      "degree": 1,
+      "bib_keys": [
+        "oliveira2026colorimetric"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Zho",
+      "label": "Zhong 2026",
+      "type": "paper",
+      "theme": "ph",
+      "theme_label": "สมาร์ทโฟนวัด ACP",
+      "summary": "มือถือ+KNN วัด ACP (คลินิก)",
+      "degree": 3,
+      "bib_keys": [
+        "zhong2026machine"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Mut",
+      "label": "Mutlu 2017",
+      "type": "paper",
+      "theme": "ml",
+      "theme_label": "ML และสมาร์ทโฟน",
+      "summary": "SVM บน RGB ของ pH strip ต่างแสง/ไฟล์",
+      "degree": 3,
+      "bib_keys": [
+        "mutlu2017smartphone"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Kha",
+      "label": "Khanal 2021",
+      "type": "paper",
+      "theme": "ml",
+      "theme_label": "ML และสมาร์ทโฟน",
+      "summary": "LAB ดีสุด; สีอ้างอิงช่วย; คลาสหยาบแม่นกว่า",
+      "degree": 5,
+      "bib_keys": [
+        "khanal2021machine"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Yil",
+      "label": "Yıldız 2026",
+      "type": "paper",
+      "theme": "ml",
+      "theme_label": "ML และสมาร์ทโฟน",
+      "summary": "ฟีเจอร์สี 33 ตัว 15 โมเดล",
+      "degree": 3,
+      "bib_keys": [
+        "yildiz2026ph"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Kwi",
+      "label": "Kwiek 2024",
+      "type": "paper",
+      "theme": "ml",
+      "theme_label": "ML และสมาร์ทโฟน",
+      "summary": "histogram matching + deep regression",
+      "degree": 3,
+      "bib_keys": [
+        "kwiek2024color"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Ric",
+      "label": "Ricacho 2026",
+      "type": "paper",
+      "theme": "ml",
+      "theme_label": "ML และสมาร์ทโฟน",
+      "summary": "รีวิว 32 งาน RGB ต้องแก้แสง",
+      "degree": 2,
+      "bib_keys": [
+        "ricacho2026quantifying"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Yan",
+      "label": "Yang 2023",
+      "type": "paper",
+      "theme": "ml",
+      "theme_label": "ML และสมาร์ทโฟน",
+      "summary": "รีวิว AI+สมาร์ทโฟน ข้อจำกัดฮาร์ดแวร์/ข้อมูล",
+      "degree": 1,
+      "bib_keys": [
+        "yang2023aismartphone"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Tsa",
+      "label": "Tsao 2021",
+      "type": "paper",
+      "theme": "ml",
+      "theme_label": "ML และสมาร์ทโฟน",
+      "summary": "มือถือไว 96%/จำเพาะ 65% เทียบตา 41%/95%",
+      "degree": 3,
+      "bib_keys": [
+        "tsao2021pointofcare"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Gao",
+      "label": "Gao 2017",
+      "type": "paper",
+      "theme": "ml",
+      "theme_label": "ML และสมาร์ทโฟน",
+      "summary": "มือถือตรวจคราบเลือด (อ่านชื่อเรื่อง)",
+      "degree": 1,
+      "bib_keys": [
+        "gao2017artemisinin"
+      ],
+      "read_level": "title_only"
+    },
+    {
+      "id": "Zha",
+      "label": "Zhang 2023",
+      "type": "paper",
+      "theme": "cal",
+      "theme_label": "ปรับเทียบสี/อุปกรณ์",
+      "summary": "แผ่นสี+AR+แก้สี ลดความแปรปรวนสูงสุด 90%",
+      "degree": 3,
+      "bib_keys": [
+        "zhang2023systems"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Fyf",
+      "label": "Fyfe 2025",
+      "type": "paper",
+      "theme": "cal",
+      "theme_label": "ปรับเทียบสี/อุปกรณ์",
+      "summary": "iPhone vs Samsung; เมทริกซ์ 3×3 ลด 65–70% (FT)",
+      "degree": 5,
+      "bib_keys": [
+        "fyfe2025rgb"
+      ],
+      "read_level": "full_text"
+    },
+    {
+      "id": "Ceb",
+      "label": "Cebrián 2022",
+      "type": "paper",
+      "theme": "cal",
+      "theme_label": "ปรับเทียบสี/อุปกรณ์",
+      "summary": "แผ่น RAL + เมทริกซ์ 3×3 และ 1×3",
+      "degree": 3,
+      "bib_keys": [
+        "cebrian2022solving"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Nix",
+      "label": "Nixon 2020",
+      "type": "paper",
+      "theme": "cal",
+      "theme_label": "ปรับเทียบสี/อุปกรณ์",
+      "summary": "ปรับเทียบเครื่องละครั้ง + ลบแสงแวดล้อม",
+      "degree": 2,
+      "bib_keys": [
+        "nixon2020accurate"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Nel",
+      "label": "Nelis 2019",
+      "type": "paper",
+      "theme": "cal",
+      "theme_label": "ปรับเทียบสี/อุปกรณ์",
+      "summary": "LAB/HSV ไม่ดีกว่า RGB; แก้พื้นหลัง",
+      "degree": 5,
+      "bib_keys": [
+        "nelis2019efficiency"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Bug",
+      "label": "Bugeja 2023",
+      "type": "paper",
+      "theme": "cal",
+      "theme_label": "ปรับเทียบสี/อุปกรณ์",
+      "summary": "computer vision กับ spot test นิติเวช ตามเวลา",
+      "degree": 2,
+      "bib_keys": [
+        "bugeja2023teaching"
+      ],
+      "read_level": "abstract_or_excerpt"
+    },
+    {
+      "id": "Mth",
+      "label": "ระเบียบวิธี (STARD, Grad-CAM, MobileNetV3, YOLO ฯลฯ)",
+      "type": "paper",
+      "theme": "me",
+      "theme_label": "ระเบียบวิธี",
+      "summary": "เอกสารมาตรฐานด้านการประเมิน โมเดล และสถิติ ที่ใช้ในบทที่ 3",
+      "degree": 4,
+      "bib_keys": [
+        "bossuyt2015stard",
+        "howard2019mobilenetv3",
+        "tan2019efficientnet",
+        "selvaraju2017gradcam",
+        "redmon2016yolo",
+        "everingham2010pascal",
+        "saito2015precision",
+        "wilson1927probable",
+        "clopper1934use",
+        "cohen1960coefficient",
+        "fleiss1971measuring",
+        "kohavi1995study",
+        "brooke1996sus",
+        "mdn_getusermedia"
+      ],
+      "read_level": "abstract_or_excerpt"
+    }
+  ],
+  "edges": [
+    {
+      "source": "O1",
+      "target": "cCol",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "O1",
+      "target": "cCal",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "O1",
+      "target": "cNor",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "O1",
+      "target": "cDev",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "O1",
+      "target": "cSm",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "O1",
+      "target": "cTim",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "O2",
+      "target": "cML",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "O2",
+      "target": "cAP",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "O2",
+      "target": "cEv",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "O2",
+      "target": "cXai",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "O2",
+      "target": "cDav",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cDav",
+      "target": "Dav",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cDav",
+      "target": "Moo",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cDav",
+      "target": "Lew13",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cDav",
+      "target": "Ran",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cDav",
+      "target": "L12",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cDav",
+      "target": "Cur",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cDav",
+      "target": "cAP",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cDav",
+      "target": "cTim",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cAP",
+      "target": "Kin",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cAP",
+      "target": "Dav",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cAP",
+      "target": "NIJ",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cAP",
+      "target": "Vir",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cAP",
+      "target": "Sid",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cAP",
+      "target": "Pot",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cAP",
+      "target": "Sen",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cAP",
+      "target": "cFP",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cFP",
+      "target": "Ven",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cFP",
+      "target": "Cur",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cFP",
+      "target": "Con",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cFP",
+      "target": "Sen",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cFP",
+      "target": "Pot",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cFP",
+      "target": "Lew13",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cFP",
+      "target": "Ran",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cFP",
+      "target": "Ber",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cFP",
+      "target": "Moo",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cFP",
+      "target": "NIJ",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cFP",
+      "target": "Dav",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSp",
+      "target": "Qld",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSp",
+      "target": "All",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSp",
+      "target": "Vir",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSp",
+      "target": "Tob",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSp",
+      "target": "Wes",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSp",
+      "target": "cSub",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSp",
+      "target": "NIJ",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSp",
+      "target": "Dav",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSub",
+      "target": "Tob",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSub",
+      "target": "Cur",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSub",
+      "target": "Ber",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSub",
+      "target": "Tsa",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSub",
+      "target": "Zho",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSm",
+      "target": "Li",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSm",
+      "target": "Liu",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSm",
+      "target": "Pra",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSm",
+      "target": "Oli",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSm",
+      "target": "Zho",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSm",
+      "target": "Tsa",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSm",
+      "target": "Gao",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSm",
+      "target": "Mut",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSm",
+      "target": "Kha",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSm",
+      "target": "Zha",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cSm",
+      "target": "Des",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cCol",
+      "target": "Fyf",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cCol",
+      "target": "Ceb",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cCol",
+      "target": "Nel",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cCol",
+      "target": "Kha",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cCol",
+      "target": "Yil",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cCol",
+      "target": "Bug",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cCol",
+      "target": "Mut",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cCal",
+      "target": "Fyf",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cCal",
+      "target": "Ceb",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cCal",
+      "target": "Zha",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cCal",
+      "target": "Nix",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cCal",
+      "target": "Nel",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cCal",
+      "target": "Kwi",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cCal",
+      "target": "cNor",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cNor",
+      "target": "Nel",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cNor",
+      "target": "Kwi",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cNor",
+      "target": "Kha",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cNor",
+      "target": "Fyf",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cML",
+      "target": "Mut",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cML",
+      "target": "Kha",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cML",
+      "target": "Yil",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cML",
+      "target": "Kwi",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cML",
+      "target": "Ric",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cML",
+      "target": "Yan",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cML",
+      "target": "Zho",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cML",
+      "target": "Mth",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cDev",
+      "target": "Fyf",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cDev",
+      "target": "Ceb",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cDev",
+      "target": "Nix",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cDev",
+      "target": "Nel",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cDev",
+      "target": "Zha",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cDev",
+      "target": "Ric",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cTim",
+      "target": "Bug",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cTim",
+      "target": "Dav",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cTim",
+      "target": "Moo",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cTim",
+      "target": "Fyf",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cTim",
+      "target": "Ran",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cTim",
+      "target": "L12",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cTim",
+      "target": "Con",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cDet",
+      "target": "Alg",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cDet",
+      "target": "Fic",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cDet",
+      "target": "Met",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cDet",
+      "target": "Des",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cDet",
+      "target": "Mth",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cDet",
+      "target": "cSp",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cXai",
+      "target": "Yil",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cXai",
+      "target": "Mth",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cEv",
+      "target": "Mth",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cEv",
+      "target": "Tsa",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "cEv",
+      "target": "Tob",
+      "relation": "discusses",
+      "label": "เกี่ยวข้อง/กล่าวถึง"
+    },
+    {
+      "source": "All",
+      "target": "Vir",
+      "relation": "contrasts_with",
+      "label": "ผลหรือข้อสรุปต่างกัน"
+    },
+    {
+      "source": "Nel",
+      "target": "Kha",
+      "relation": "contrasts_with",
+      "label": "ผลหรือข้อสรุปต่างกัน"
+    },
+    {
+      "source": "L12",
+      "target": "Dav",
+      "relation": "contrasts_with",
+      "label": "ผลหรือข้อสรุปต่างกัน"
+    }
+  ]
+}
